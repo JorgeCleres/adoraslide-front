@@ -9,10 +9,11 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "vue": "^3.4.15",
+    "@emailjs/browser": "^4.4.1",
+    "axios": "^1.6.5",
     "konva": "^9.3.0",
-    "vue-konva": "^3.0.2",
-    "axios": "^1.6.5"
+    "vue": "^3.4.15",
+    "vue-konva": "^3.0.2"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^5.0.3",

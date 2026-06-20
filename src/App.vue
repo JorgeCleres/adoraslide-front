@@ -22,6 +22,9 @@
           <span v-if="isDark">☀️</span>
           <span v-else>🌙</span>
         </button>
+        <button class="header-btn" @click="showSupport = true" title="Suporte / Feedback">
+          📩 <span class="desktop-only">Suporte</span>
+        </button>
         <button class="btn-export" @click="exportPptx" :disabled="exporting || slides.length === 0">
           <span v-if="!exporting">⬇ <span class="desktop-only">Exportar PPTX</span></span>
           <span v-else>...</span>
@@ -81,6 +84,9 @@
         />
       </aside>
     </main>
+
+    <!-- Support / Feedback -->
+    <SupportModal v-model="showSupport" />
   </div>
 </template>
 
@@ -90,6 +96,7 @@ import api from './api.js';
 import StructurePanel from './components/StructurePanel.vue';
 import SlidePreview from './components/SlidePreview.vue';
 import PropertiesPanel from './components/PropertiesPanel.vue';
+import SupportModal from './components/SupportModal.vue';
 import {
   createPresentation,
   createCoverBlock,
@@ -107,6 +114,7 @@ const exporting = ref(false);
 const currentSlide = ref(0);
 const selectedBlockId = ref(null);
 const mobileView = ref('preview');
+const showSupport = ref(false);
 
 // === Persistência local ===
 const STORAGE_KEY = 'adoraslide-presentation-v1';
